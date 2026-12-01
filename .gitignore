@@ -1,0 +1,9 @@
+out/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.log
+wine-runtime/
+wine-cache/
+wine-data/
