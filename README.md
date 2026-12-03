@@ -6,11 +6,11 @@ This has been tested on **one** Zune HD running firmware **4.5.114**. Treat it a
 
 Author: **JR Hari Nandha**. License: [MIT](LICENSE).
 
-A companion Battery % mod is prepared as a separate repository named `zune-hd-battery-pct` (confirm the name before publishing).
+A companion Battery % mod is published at [JRHARINANDHA/zune-hd-battery-pct](https://github.com/JRHARINANDHA/zune-hd-battery-pct).
 
 ## Install
 
-The ready-to-install package is [`releases/eq-1.0.4.zmod`](releases/eq-1.0.4.zmod). Check it against [`releases/SHA256SUMS`](releases/SHA256SUMS).
+The ready-to-install package is [`releases/eq-1.0.5.zmod`](releases/eq-1.0.5.zmod). Check it against [`releases/SHA256SUMS`](releases/SHA256SUMS).
 
 Until this mod is accepted into Lyra's default feed at [repo.zune.moe](https://repo.zune.moe), install it from a computer with [modkit](https://github.com/project-lyra-zune/project-lyra/tree/main/modkit):
 
@@ -60,6 +60,8 @@ On the test device, **CPU 400 MHz** with **Second core off** played cleanly with
 
 When the master EQ switch is off, the clock vote and second-core hold are released.
 
+When EQ is off, or when there has been no audio for 3 seconds, the daemon goes idle: it releases those power holds and does not write the per-minute stats log. It wakes again when audio starts or you change an EQ setting. The first ~100 ms of audio after a resume may play without EQ applied.
+
 ### Presets
 
 - **SM4** and **HD599** are general Harman-style fits for those headphones.
@@ -90,6 +92,11 @@ second_core=1
 Selectable preset tokens are `off`, `sm4`, `hd599`, `loric-gentle`, `sm4-crin`, and `hd599-crin`. Saved `preset=loric` falls back to `sm4`. Saved gain `auto`, `-6`, or `+6` falls back to `0`.
 
 The engine log is `\Flash2\automation\mods\eq\eq-live.log`.
+
+## Changelog
+
+- **1.0.5:** Goes idle when EQ is off or there has been no audio for 3 seconds (no CPU vote, no per-minute logging). The first ~100 ms after resume may play unprocessed.
+- **1.0.4:** 19 Mods Settings rows so CPU 500, CPU 400, and Second core fit under Lyra's 24-row cap. Saved Loric selections fall back to SM4; Auto, -6 dB, and +6 dB gain fall back to 0 dB.
 
 ## Building from source
 
